@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>صفحة الأدمن - حجوزات الحلاق</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app admin-app">
+      <section class="header">
+        <p class="eyebrow">Barber Booking</p>
+        <h1>أرقام الدور اليوم</h1>
+        <p class="date" id="adminDate"></p>
+      </section>
+
+      <section class="panel" id="loginPanel">
+        <h2>تسجيل دخول الأدمن</h2>
+        <form class="booking-form admin-add-form" id="adminLoginForm">
+          <label for="adminPassword">كلمة السر</label>
+          <input id="adminPassword" name="adminPassword" type="password" autocomplete="current-password" required />
+          <button class="primary-button" type="submit">دخول</button>
+        </form>
+        <p class="message" id="loginMessage" role="status" aria-live="polite"></p>
+      </section>
+
+      <div id="adminContent" hidden>
+      <section class="panel">
+        <div class="panel-title">
+          <h2>إضافة زبون من الأدمن</h2>
+          <button class="ghost-button" id="logoutAdmin" type="button">خروج</button>
+        </div>
+        <form class="booking-form admin-add-form" id="adminAddForm">
+          <label for="adminCustomerName">اسم الزبون</label>
+          <input id="adminCustomerName" name="adminCustomerName" type="text" placeholder="مثال: محمد" required />
+
+          <label for="adminService">الخدمة</label>
+          <select id="adminService" name="adminService" required></select>
+
+          <button class="primary-button" type="submit">إضافة وإعطاء رقم</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <h2>قائمة الدور</h2>
+          <button class="ghost-button" id="refreshAdmin" type="button">تحديث</button>
+        </div>
+
+        <div class="admin-summary" id="adminSummary"></div>
+        <div class="admin-list" id="adminList"></div>
+        <p class="message" id="adminMessage" role="status" aria-live="polite"></p>
+      </section>
+
+      <a class="admin-link" href="/">صفحة الزبون</a>
+      </div>
+    </main>
+
+    <script src="admin.js"></script>
+  </body>
+</html>

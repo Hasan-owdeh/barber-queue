@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>حجز موعد حلاق</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="header">
+        <p class="eyebrow">Barber Booking</p>
+        <h1>خذ رقم دورك</h1>
+        <p class="date" id="todayLabel"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="bookingTitle">
+        <div class="panel-title">
+          <h2 id="bookingTitle">بيانات الدور</h2>
+          <button class="ghost-button" id="clearOldBtn" type="button">تحديث اليوم</button>
+        </div>
+
+        <form class="booking-form" id="bookingForm">
+          <label for="customerName">اسمك</label>
+          <input id="customerName" name="customerName" type="text" autocomplete="name" placeholder="مثال: أحمد" required />
+
+          <fieldset class="service-field">
+            <legend>الخدمة</legend>
+            <div class="services" id="services" aria-label="اختيار الخدمة"></div>
+          </fieldset>
+
+          <button class="primary-button" id="submitBooking" type="submit">أخذ رقم الدور</button>
+        </form>
+
+        <p class="message" id="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="myBookingTitle">
+        <h2 id="myBookingTitle">رقمي الحالي</h2>
+        <div class="current-booking" id="currentBooking"></div>
+      </section>
+
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

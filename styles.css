@@ -1,0 +1,413 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f2ed;
+  --surface: #ffffff;
+  --ink: #1f2933;
+  --muted: #667085;
+  --line: #dedbd3;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --taken: #c2410c;
+  --taken-bg: #fff1e8;
+  --free-bg: #e8f6f3;
+  --shadow: 0 16px 40px rgba(31, 41, 51, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Tahoma, Arial, sans-serif;
+  background: linear-gradient(180deg, #e9f4f1 0%, var(--bg) 45%, #f7f4ee 100%);
+  color: var(--ink);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app {
+  width: min(100%, 680px);
+  margin: 0 auto;
+  padding: 22px 16px 36px;
+}
+
+.header {
+  padding: 18px 4px 16px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 1.15rem;
+}
+
+.date {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.panel {
+  margin-top: 16px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.booking-form {
+  display: grid;
+  gap: 12px;
+}
+
+label {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+.admin-add-form {
+  margin-top: 14px;
+}
+
+.times {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 4px 0;
+}
+
+.service-field {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.service-field legend {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.service-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.service-option span {
+  flex: 1;
+}
+
+.service-price {
+  color: var(--accent-dark);
+  white-space: nowrap;
+}
+
+.service-option input {
+  width: 18px;
+  min-height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.time-slot {
+  min-height: 48px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--free-bg);
+  color: var(--accent-dark);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.time-slot:hover,
+.time-slot:focus-visible {
+  border-color: var(--accent);
+}
+
+.time-slot.selected {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.time-slot.taken {
+  color: var(--taken);
+  background: var(--taken-bg);
+  cursor: not-allowed;
+  opacity: 0.78;
+}
+
+.primary-button,
+.ghost-button,
+.danger-button {
+  min-height: 46px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.primary-button {
+  margin-top: 6px;
+  color: #fff;
+  background: var(--accent);
+}
+
+.primary-button:active,
+.ghost-button:active,
+.danger-button:active {
+  transform: translateY(1px);
+}
+
+.primary-button:disabled,
+.ghost-button:disabled,
+.danger-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+  transform: none;
+}
+
+.ghost-button {
+  padding: 0 12px;
+  color: var(--accent-dark);
+  background: #e8f6f3;
+}
+
+.danger-button {
+  width: 100%;
+  margin-top: 12px;
+  color: #fff;
+  background: var(--taken);
+}
+
+.admin-summary {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.admin-summary strong {
+  color: var(--ink);
+}
+
+.admin-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.admin-booking {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfaf7;
+}
+
+.booking-number {
+  min-width: 54px;
+  color: var(--accent-dark);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.admin-booking-details {
+  display: grid;
+  gap: 4px;
+}
+
+.admin-booking-details span {
+  color: var(--muted);
+}
+
+.compact-button {
+  width: auto;
+  min-height: 40px;
+  margin-top: 0;
+  padding: 0 12px;
+}
+
+.admin-actions {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 8px;
+}
+
+.empty-state {
+  padding: 14px;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+}
+
+.admin-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 16px;
+  padding: 0 12px;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.secondary-link {
+  margin-top: 14px;
+  background: var(--accent-dark);
+}
+
+.message {
+  min-height: 24px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.message.success {
+  color: var(--accent-dark);
+}
+
+.message.error {
+  color: var(--taken);
+}
+
+.current-booking {
+  margin-top: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.booking-card {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfaf7;
+}
+
+.booking-card strong {
+  color: var(--ink);
+}
+
+.queue-number {
+  margin-bottom: 10px;
+  color: var(--accent-dark);
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ticket-panel {
+  text-align: center;
+}
+
+.ticket-content {
+  display: grid;
+  gap: 10px;
+}
+
+.ticket-number {
+  color: var(--accent-dark);
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ticket-row {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.ticket-row strong {
+  color: var(--ink);
+}
+
+.ticket-note {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+@media (min-width: 520px) {
+  .times {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
